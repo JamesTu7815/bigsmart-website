@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigSmart Ltd. - B2B2C AI SaaS Marketplace</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<style>
+:root {
+  --primary: #4f46e5;
+  --primary-soft: rgba(79, 70, 229, 0.1);
+  --accent: #22d3ee;
+  --bg: #020617;
+  --bg-alt: #020617;
+  --card: #020617;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: rgba(148, 163, 184, 0.25);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.7);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, rgba(56, 189, 248, 0.2), transparent 55%),
+              radial-gradient(circle at bottom, rgba(129, 140, 248, 0.25), #020617 70%);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, 100% - 3rem);
+  margin: 0 auto;
+}
+
+section {
+  padding: 96px 0;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.75);
+  color: var(--accent);
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+}
+
+.section-tag i {
+  font-size: 0.75rem;
+}
+
+.section-title {
+  font-size: 2.1rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  max-width: 640px;
+  font-size: 0.98rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, #4f46e5, #6366f1, #22d3ee);
+  color: white;
+  box-shadow: 0 18px 45px rgba(79, 70, 229, 0.6);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 70px rgba(79, 70, 229, 0.8);
+}
+
+.btn-outline {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.8);
+  transform: translateY(-1px);
+}
+
+header {
+  position: sticky;
+  inset: 0 0 auto 0;
+  z-index: 20;
+}
+
+.nav {
+  backdrop-filter: blur(22px);
+  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.85), transparent);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 20%, #22d3ee, transparent 55%),
+              radial-gradient(circle at 80% 80%, #6366f1, transparent 60%);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.5);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.brand-caption {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.9rem;
+}
+
+.nav-links a {
+  color: var(--muted);
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(to right, #22d3ee, #6366f1);
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-cta a {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.nav-cta i {
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+
+.nav-toggle {
+  display: none;
+  font-size: 1.2rem;
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  padding-top: 32px;
+  padding-bottom: 80px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.75);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.hero-eyebrow span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.18);
+  color: #a5b4fc;
+}
+
+.hero-title {
+  font-size: clamp(2.3rem, 3vw, 2.8rem);
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.hero-title span {
+  background: linear-gradient(120deg, #e5e7eb, #a5b4fc, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 520px;
+  margin-bottom: 20px;
+}
+
+.hero-metas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  opacity: 0.9;
+  margin-bottom: 24px;
+}
+
+.hero-metas span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-metas i {
+  font-size: 0.8rem;
+  color: #22d3ee;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.hero-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.hero-note span {
+  color: #a5b4fc;
+  font-weight: 500;
+}
+
+.hero-right {
+  position: relative;
+}
+
+.hero-illustration {
+  margin-bottom: 18px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.hero-card {
+  background: radial-gradient(circle at 10% 0, rgba(56, 189, 248, 0.22), transparent 55%),
+              radial-gradient(circle at 90% 100%, rgba(129, 140, 248, 0.25), transparent 60%),
+              rgba(15, 23, 42, 0.95);
+  border-radius: 26px;
+  padding: 22px 22px 20px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.hero-card-title {
+  font-size: 0.9rem;
+}
+
+.hero-card-pill {
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  color: #a5b4fc;
+}
+
+.hero-mesh {
+  border-radius: 18px;
+  padding: 14px 14px 0;
+  background: radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.22), transparent 55%),
+              radial-gradient(circle at 70% 10%, rgba(59, 130, 246, 0.2), transparent 55%),
+              radial-gradient(circle at 50% 100%, rgba(129, 140, 248, 0.4), rgba(15, 23, 42, 0.95));
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.mesh-orbit {
+  position: relative;
+  height: 180px;
+}
+
+.mesh-core {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 66px;
+  height: 66px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(circle at 20% 0, #22d3ee, transparent 60%),
+              radial-gradient(circle at 80% 100%, #6366f1, transparent 55%);
+  box-shadow: 0 0 0 1px rgba(226, 232, 240, 0.25),
+              0 18px 45px rgba(15, 23, 42, 0.9);
+}
+
+.mesh-ring {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  border-radius: 999px;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  transform: translate(-50%, -50%);
+}
+
+.mesh-ring.r1 {
+  width: 150px;
+  height: 150px;
+}
+
+.mesh-ring.r2 {
+  width: 205px;
+  height: 205px;
+  border-style: solid;
+  opacity: 0.65;
+}
+
+.mesh-node {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #22d3ee;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
+}
+
+.mesh-node.n1 { top: 18%; left: 26%; }
+.mesh-node.n2 { top: 15%; right: 24%; }
+.mesh-node.n3 { bottom: 12%; left: 30%; }
+.mesh-node.n4 { bottom: 8%; right: 28%; }
+
+.mesh-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 4px;
+}
+
+.mesh-stat {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.55);
+}
+
+.mesh-stat-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.mesh-stat-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.mesh-stat-value span {
+  font-size: 0.72rem;
+  color: #22d3ee;
+  margin-left: 4px;
+}
+
+.hero-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hero-card-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-card-footer span i {
+  font-size: 0.7rem;
+  color: #22d3ee;
+}
+
+.hero-card-footer strong {
+  color: #e5e7eb;
+  font-weight: 500;
+}
+
+/* Features */
+.features {
+  border-top: 1px solid rgba(15, 23, 42, 0.9);
+}
+
+.features-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.feature-card {
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 16px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-soft);
+  color: #a5b4fc;
+  margin-bottom: 12px;
+}
+
+.feature-title {
+  font-size: 0.98rem;
+  margin-bottom: 6px;
+}
+
+.feature-desc {
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.feature-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.feature-meta span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #22c55e;
+}
+
+/* Use cases */
+.usecases {
+  border-top: 1px solid rgba(15, 23, 42, 0.9);
+}
+
+.usecases-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.usecase-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.usecase-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.usecase-pill i {
+  color: #22d3ee;
+  font-size: 0.8rem;
+}
+
+.usecases-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.usecase-card {
+  padding: 14px 14px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--border);
+}
+
+.usecase-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.usecase-title {
+  font-size: 0.92rem;
+  margin: 4px 0 4px;
+}
+
+.usecase-body {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* CTA */
+.cta {
+  border-top: 1px solid rgba(15, 23, 42, 0.9);
+  padding-bottom: 80px;
+}
+
+.cta-box {
+  border-radius: 26px;
+  padding: 26px 24px;
+  background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.3), transparent 60%),
+              radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.4), transparent 60%),
+              rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.cta-text h3 {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.cta-text p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid rgba(15, 23, 42, 0.9);
+  padding: 20px 0 26px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-inner > div:first-child {
+  background: linear-gradient(120deg, #e5e7eb, #a5b4fc, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--muted);
+}
+
+.footer-links a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .nav-links,
+  .nav-cta a {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-right {
+    order: -1;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .usecases-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .usecases-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  section {
+    padding: 72px 0;
+  }
+
+  .hero {
+    padding-bottom: 64px;
+  }
+
+  .features-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cta-box {
+    padding: 20px 18px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text">
+        <span class="brand-name">BIGSMART</span>
+        <span class="brand-caption">B2B2C AI SaaS Marketplace</span>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="#features">Product</a>
+      <a href="#usecases">Use cases</a>
+      <a href="#cta">Work with us</a>
+      <a href="book-a-marketplace-demo.html">Book a demo</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="mailto:hello@bigsmart.ai">
+        <i class="fa-regular fa-circle-dot"></i> hello@bigsmart.ai
+      </a>
+    </div>
+
+    <button class="nav-toggle" aria-label="Toggle navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+  <div>
+    <div class="hero-eyebrow">
+      <span><i class="fa-solid fa-sparkles"></i></span>
+      B2B2C AI SaaS marketplace for cloud & SaaS teams
+    </div>
+    <h1 class="hero-title">
+      Turn <span>AI capabilities</span> into products on your marketplace
+    </h1>
+    <p class="hero-subtitle">
+      BigSmart Ltd. helps you run AI services on any GPU / TPU / CPU with strong TCO,
+      fast TTFT and low token fees, so you can expose AI features as products
+      on your own B2B2C SaaS marketplace.
+    </p>
+
+    <div class="hero-metas">
+      <span><i class="fa-solid fa-scale-balanced"></i> Good TCO for long‑term operations</span>
+      <span><i class="fa-solid fa-gauge-high"></i> Quick TTFT, realtime user experience</span>
+      <span><i class="fa-solid fa-coins"></i> Low token fee, sustainable at B2B2C scale</span>
+    </div>
+
+    <div class="hero-actions">
+      <a href="book-a-marketplace-demo.html" class="btn btn-primary">
+        Book a marketplace demo
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a href="#usecases" class="btn btn-outline">
+        Explore real use cases
+      </a>
+    </div>
+
+    <p class="hero-note">
+      Trusted by cloud providers and SaaS platforms that need
+      <span>CUDA zero‑change</span> deployment across heterogeneous GPU / TPU / CPU fleets.
+    </p>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-illustration">
+      <img
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='50%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%23030813'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='360' rx='24' fill='url(%23g2)'/%3E%3Crect x='40' y='50' width='170' height='90' rx='14' fill='rgba(15,23,42,0.9)' stroke='rgba(148,163,184,0.6)'/%3E%3Crect x='235' y='50' width='170' height='90' rx='14' fill='rgba(15,23,42,0.9)' stroke='rgba(148,163,184,0.6)'/%3E%3Crect x='430' y='50' width='170' height='90' rx='14' fill='rgba(15,23,42,0.9)' stroke='rgba(148,163,184,0.6)'/%3E%3Ctext x='70' y='80' fill='%239ca3af' font-size='11' font-family='system-ui'%3ECloud A%3C/text%3E%3Ccircle cx='80' cy='104' r='14' fill='%2322d3ee' opacity='0.55'/%3E%3Ctext x='75' y='108' fill='white' font-size='10' font-family='system-ui'%3EA%3C/text%3E%3Ctext x='265' y='80' fill='%239ca3af' font-size='11' font-family='system-ui'%3ECloud B%3C/text%3E%3Ccircle cx='275' cy='104' r='14' fill='%236366f1' opacity='0.6'/%3E%3Ctext x='270' y='108' fill='white' font-size='10' font-family='system-ui'%3EB%3C/text%3E%3Ctext x='460' y='80' fill='%239ca3af' font-size='11' font-family='system-ui'%3EOn‑prem%3C/text%3E%3Ccircle cx='470' cy='104' r='14' fill='%234f46e5' opacity='0.7'/%3E%3Ctext x='464' y='108' fill='white' font-size='10' font-family='system-ui'%3EHW%3C/text%3E%3Cpath d='M125 145 Q 160 185 205 145' stroke='rgba(148,163,184,0.6)' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M320 145 Q 355 185 400 145' stroke='rgba(148,163,184,0.6)' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M515 145 Q 550 185 595 145' stroke='rgba(148,163,184,0.6)' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Crect x='130' y='195' width='380' height='120' rx='18' fill='rgba(15,23,42,0.95)' stroke='rgba(148,163,184,0.7)'/%3E%3Ctext x='160' y='220' fill='%23e5e7eb' font-size='13' font-family='system-ui'%3EBigSmart Orchestrator%3C/text%3E%3Crect x='155' y='235' width='125' height='26' rx='13' fill='rgba(15,23,42,0.9)' stroke='rgba(148,163,184,0.5)'/%3E%3Ctext x='165' y='252' fill='%239ca3af' font-size='10' font-family='system-ui'%3EToken cost / latency%3C/text%3E%3Crect x='305' y='235' width='125' height='26' rx='13' fill='rgba(15,23,42,0.9)' stroke='rgba(148,163,184,0.5)'/%3E%3Ctext x='315' y='252' fill='%239ca3af' font-size='10' font-family='system-ui'%3ERegion / hardware pool%3C/text%3E%3Crect x='225' y='270' width='190' height='32' rx='16' fill='url(%23g1)' opacity='0.8'/%3E%3Ctext x='235' y='290' fill='white' font-size='11' font-family='system-ui'%3ESelect best route per request%3C/text%3E%3C/svg%3E"
+        alt="AI marketplace routing across multiple clouds and hardware"
+      />
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <div>
+          <div class="hero-card-title">Multi‑cloud inference overview</div>
+          <div style="font-size: 0.75rem; color: var(--muted);">
+            Track TCO, TTFT and token cost in one view, and switch to the optimal path in real time
+          </div>
+        </div>
+        <span class="hero-card-pill">
+          <i class="fa-solid fa-circle"></i>
+          Live traffic
+        </span>
+      </div>
+
+      <div class="hero-mesh">
+        <div class="mesh-orbit">
+          <div class="mesh-ring r2"></div>
+          <div class="mesh-ring r1"></div>
+          <div class="mesh-core"></div>
+          <div class="mesh-node n1"></div>
+          <div class="mesh-node n2"></div>
+          <div class="mesh-node n3"></div>
+          <div class="mesh-node n4"></div>
+        </div>
+
+        <div class="mesh-stats">
+          <div class="mesh-stat">
+            <div class="mesh-stat-label">Avg. TTFT</div>
+            <div class="mesh-stat-value">
+              95 ms <span><i class="fa-solid fa-arrow-down"></i> -34%</span>
+            </div>
+          </div>
+          <div class="mesh-stat">
+            <div class="mesh-stat-label">Monthly requests</div>
+            <div class="mesh-stat-value">
+              3.1M <span>Auto‑scaling</span>
+            </div>
+          </div>
+          <div class="mesh-stat">
+            <div class="mesh-stat-label">Avg. token cost</div>
+            <div class="mesh-stat-value">
+              $0.0011 <span>Optimized TCO mode</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card-footer">
+          <span>
+            <i class="fa-solid fa-microchip"></i>
+            CUDA zero‑change across GPU / TPU / CPU stacks
+          </span>
+          <span>
+            <strong>BigSmart Orchestrator</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="features" id="features">
+<div class="container">
+  <div class="features-header">
+    <div>
+      <div class="section-tag">
+        <i class="fa-solid fa-sliders"></i>
+        Built for cloud and SaaS product teams
+      </div>
+      <h2 class="section-title">Marketplace‑first infrastructure for AI services</h2>
+      <p class="section-subtitle">
+        BigSmart is not a single‑model vendor. We turn different AI services into
+        products on top of a shared marketplace layer, so internal teams and partners
+        can discover, deploy and bill them in a consistent way — with good TCO,
+        quick TTFT and low token fees built in.
+      </p>
+    </div>
+  </div>
+
+  <div class="features-grid">
+    <article class="feature-card">
+      <div class="feature-icon">
+        <i class="fa-solid fa-scale-balanced"></i>
+      </div>
+      <h3 class="feature-title">Good TCO by design</h3>
+      <p class="feature-desc">
+        Route traffic across clouds, models and hardware profiles to hit the
+        best cost‑to‑performance ratio for each workload, instead of locking
+        into a single vendor or instance type.
+      </p>
+      <div class="feature-meta">
+        <span></span> Cost dashboards and budget alerts included
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">
+        <i class="fa-solid fa-gauge-high"></i>
+      </div>
+      <h3 class="feature-title">Quick TTFT, happier users</h3>
+      <p class="feature-desc">
+        Smart pre‑warming, caching and regional placement keep Time To First Token
+        in the “feels instant” range, even for heavier models and global user bases.
+      </p>
+      <div class="feature-meta">
+        <span></span> Latency and error rates tracked by region and model
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">
+        <i class="fa-solid fa-coins"></i>
+      </div>
+      <h3 class="feature-title">Low token fees at B2B2C scale</h3>
+      <p class="feature-desc">
+        Batch optimization, prompt compression and routing strategies keep per‑token
+        cost low without sacrificing quality, so your margins survive when volume grows.
+      </p>
+      <div class="feature-meta">
+        <span></span> Designed for marketplaces and high‑traffic platforms
+      </div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="usecases" id="usecases">
+<div class="container">
+  <div class="section-tag">
+    <i class="fa-solid fa-rocket"></i>
+    Real and ideal deployment scenarios
+  </div>
+  <div class="usecases-grid">
+    <div>
+      <h2 class="section-title">One CUDA zero‑change layer, many hardware targets</h2>
+      <p class="section-subtitle">
+        Stop rewriting code for every cloud provider or every new GPU / TPU / CPU generation.
+        With BigSmart’s abstraction layer, you build once and roll out updates across
+        heterogeneous environments without changing your CUDA code.
+      </p>
+
+      <div class="usecase-pills">
+        <div class="usecase-pill">
+          <i class="fa-solid fa-microchip"></i>
+          Single CUDA codebase across multiple GPU cloud vendors
+        </div>
+        <div class="usecase-pill">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          Consistent deployments on‑prem, public and hybrid cloud
+        </div>
+        <div class="usecase-pill">
+          <i class="fa-solid fa-network-wired"></i>
+          Cost‑ and latency‑aware routing across GPU / TPU / CPU
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="usecases-list">
+        <article class="usecase-card">
+          <div class="usecase-label">Ideal scenario · Cloud providers</div>
+          <h3 class="usecase-title">Turn AI into first‑class cloud products</h3>
+          <p class="usecase-body">
+            Cloud providers use BigSmart to package different models and inference
+            options as marketplace products. Customers choose trade‑offs between
+            latency, cost and region, while BigSmart orchestrates hardware and routing
+            behind the scenes.
+          </p>
+        </article>
+
+        <article class="usecase-card">
+          <div class="usecase-label">Live scenario · SaaS platforms</div>
+          <h3 class="usecase-title">One AI feature, global B2B2C reach</h3>
+          <p class="usecase-body">
+            A SaaS platform maintains a single AI feature API. BigSmart chooses the
+            closest GPU / TPU / CPU cluster for each request, per region and per tenant,
+            keeping user experience fast while keeping TCO predictable.
+          </p>
+        </article>
+
+        <article class="usecase-card">
+          <div class="usecase-label">DevOps teams</div>
+          <h3 class="usecase-title">No more rewriting pipelines per hardware</h3>
+          <p class="usecase-body">
+            With CUDA zero‑change and a unified deployment surface, DevOps teams run
+            different generations and brands of accelerators through the same pipeline,
+            instead of maintaining one CI/CD per hardware family.
+          </p>
+        </article>
+
+        <article class="usecase-card">
+          <div class="usecase-label">Business & product teams</div>
+          <h3 class="usecase-title">Open new revenue lines via a marketplace</h3>
+          <p class="usecase-body">
+            Turn internal AI capabilities into external SaaS offerings. Use BigSmart’s
+            marketplace layer for pricing, authorization and traffic management, so
+            you can ship new lines of business without a large operations team.
+          </p>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="cta" id="cta">
+<div class="container">
+  <div class="cta-box">
+    <div class="cta-text">
+      <h3>Thinking about an AI marketplace strategy?</h3>
+      <p>
+        Share your current hardware footprint, target markets and product roadmap.
+        In a short session, our team will outline concrete deployment options and
+        business models for your B2B2C AI marketplace.
+      </p>
+    </div>
+    <div class="cta-actions">
+      <a href="book-a-marketplace-demo.html" class="btn btn-primary">
+        Book a marketplace demo
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a href="mailto:hello@bigsmart.ai?subject=%5BBigSmart%5D%20Book%20AI%20SaaS%20Marketplace%20session" class="btn btn-outline">
+        Or email us your requirements →
+      </a>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+<div class="container footer-inner">
+  <div>
+    © 2025 BigSmart Ltd. All rights reserved.
+  </div>
+  <div class="footer-links">
+    <a href="#features">Product</a>
+    <a href="#usecases">Use cases</a>
+    <a href="#cta">Contact</a>
+  </div>
+</div>
+</footer>
+</body>
+</html>

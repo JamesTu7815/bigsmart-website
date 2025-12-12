@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Marketplace Demo – BigSmart Ltd.</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<style>
+:root {
+  --primary: #4f46e5;
+  --primary-soft: rgba(79, 70, 229, 0.1);
+  --accent: #22d3ee;
+  --bg: #020617;
+  --card: #020617;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: rgba(148, 163, 184, 0.25);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.7);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, rgba(56, 189, 248, 0.2), transparent 55%),
+              radial-gradient(circle at bottom, rgba(129, 140, 248, 0.25), #020617 70%);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1120px, 100% - 3rem);
+  margin: 0 auto;
+}
+
+/* Header */
+header {
+  position: sticky;
+  inset: 0 0 auto 0;
+  z-index: 20;
+}
+
+.nav {
+  backdrop-filter: blur(22px);
+  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.85), transparent);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 20%, #22d3ee, transparent 55%),
+              radial-gradient(circle at 80% 80%, #6366f1, transparent 60%);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.5);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.brand-caption {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.9rem;
+}
+
+.nav-links a {
+  color: var(--muted);
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(to right, #22d3ee, #6366f1);
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links .active {
+  color: var(--text);
+}
+
+.nav-links .active::after {
+  width: 100%;
+}
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-cta a {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.nav-cta i {
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+
+.nav-toggle {
+  display: none;
+}
+
+section {
+  padding: 96px 0;
+}
+
+/* Demo hero */
+.demo-hero {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.breadcrumb {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.breadcrumb a {
+  color: var(--muted);
+}
+
+.breadcrumb span.sep {
+  margin: 0 4px;
+  opacity: 0.6;
+}
+
+.demo-title {
+  font-size: 2.1rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.demo-subtitle {
+  color: var(--muted);
+  max-width: 680px;
+  font-size: 0.98rem;
+}
+
+/* Demo layout */
+.demo-layout {
+  padding-top: 0;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: flex-start;
+}
+
+/* Left column */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.75);
+  color: var(--accent);
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+.section-tag i {
+  font-size: 0.75rem;
+}
+
+.demo-copy {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.demo-bullets {
+  margin-top: 18px;
+}
+
+.demo-bullets h3 {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.demo-bullets ul {
+  list-style: none;
+  padding-left: 0;
+  font-size: 0.9rem;
+}
+
+.demo-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.demo-bullets li i {
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-top: 3px;
+}
+
+.demo-highlight {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.85);
+  font-size: 0.9rem;
+}
+
+.alt-contact {
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.alt-contact a {
+  color: var(--accent);
+}
+
+/* Right column – form card */
+.form-card {
+  background: rgba(15, 23, 42, 0.98);
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  box-shadow: var(--shadow-soft);
+  padding: 22px 20px 20px;
+}
+
+.form-title {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.form-subtitle {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.form-field-full {
+  grid-column: span 2;
+}
+
+.form-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.form-label span.req {
+  color: #fb7185;
+  margin-left: 2px;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  color: var(--text);
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.5);
+}
+
+.form-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-footer {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.form-footer button {
+  align-self: flex-start;
+}
+
+.form-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.form-note a {
+  color: var(--accent);
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid rgba(15, 23, 42, 0.9);
+  padding: 20px 0 26px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-inner > div:first-child {
+  background: linear-gradient(120deg, #e5e7eb, #a5b4fc, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--muted);
+}
+
+.footer-links a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+    font-size: 1.2rem;
+    background: none;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-card {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  section {
+    padding: 72px 0;
+  }
+
+  .demo-hero {
+    padding-top: 32px;
+    padding-bottom: 28px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text">
+        <span class="brand-name">BIGSMART</span>
+        <span class="brand-caption">B2B2C AI SaaS Marketplace</span>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#features">Product</a>
+      <a href="index.html#usecases">Use cases</a>
+      <a href="index.html#cta">Work with us</a>
+      <a href="book-a-marketplace-demo.html" class="active">Book a demo</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="mailto:hello@bigsmart.ai">
+        <i class="fa-regular fa-circle-dot"></i> hello@bigsmart.ai
+      </a>
+    </div>
+
+    <button class="nav-toggle" aria-label="Toggle navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+</header>
+
+<section class="demo-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Book a marketplace demo</span>
+    </div>
+    <h1 class="demo-title">Book a marketplace demo</h1>
+    <p class="demo-subtitle">
+      Share a bit about your platform, hardware footprint and go‑to‑market plans.
+      We’ll walk you through how BigSmart can turn your AI capabilities into managed
+      products on a B2B2C marketplace, and what it takes to run them across GPU / TPU / CPU.
+    </p>
+  </div>
+</section>
+
+<section class="demo-layout">
+  <div class="container demo-grid">
+    <!-- Left: copy -->
+    <div class="demo-copy">
+      <div class="section-tag">
+        <i class="fa-solid fa-diagram-project"></i>
+        For cloud, infra and SaaS product teams
+      </div>
+      <p>
+        In a 30–45 minute session, we’ll map your current architecture to BigSmart’s
+        marketplace and orchestration layer, and discuss what “good TCO, quick TTFT
+        and low token fee” looks like in your context.
+      </p>
+
+      <div class="demo-bullets">
+        <h3>In the demo, we typically cover:</h3>
+        <ul>
+          <li>
+            <i class="fa-solid fa-layer-group"></i>
+            <span>How to expose AI features as marketplace products for your tenants or partners.</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-microchip"></i>
+            <span>Options to run across GPU / TPU / CPU with CUDA zero‑change.</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>What “good TCO” means for your workloads and billing model.</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>How we keep TTFT low while traffic grows in B2B2C scenarios.</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-diagram-next"></i>
+            <span>Next steps: POC scope, timelines and integration touchpoints.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="demo-highlight">
+        We’re most helpful for teams who already have:<br>
+        – a multi‑tenant SaaS or cloud platform, and<br>
+        – concrete ideas about where AI should sit in the product and pricing model.
+      </div>
+
+      <div class="alt-contact">
+        Prefer email? Send details directly to
+        <a href="mailto:hello@bigsmart.ai?subject=%5BBigSmart%5D%20Book%20Marketplace%20Demo">
+          hello@bigsmart.ai
+        </a>
+        and we’ll follow up with a scheduling link.
+      </div>
+    </div>
+
+    <!-- Right: form -->
+    <div class="form-card">
+      <h2 class="form-title">Tell us about your use case</h2>
+      <p class="form-subtitle">
+        This is a simple example form. Wire it up to your CSP form handler,
+        CRM or scheduling flow as needed.
+      </p>
+
+      <form>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label">Full name<span class="req">*</span></label>
+            <input class="form-input" type="text" name="name" placeholder="Alex Chen">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Work email<span class="req">*</span></label>
+            <input class="form-input" type="email" name="email" placeholder="alex@example.com">
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Company / organization<span class="req">*</span></label>
+            <input class="form-input" type="text" name="company" placeholder="Your company name">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Role</label>
+            <input class="form-input" type="text" name="role" placeholder="e.g. Head of Product, CTO">
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Primary region</label>
+            <select class="form-select" name="region">
+              <option value="">Select a region</option>
+              <option>North America</option>
+              <option>Europe</option>
+              <option>APAC</option>
+              <option>LATAM</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Estimated monthly AI traffic</label>
+            <select class="form-select" name="traffic">
+              <option value="">Rough order of magnitude</option>
+              <option>&lt; 100k requests</option>
+              <option>100k – 1M requests</option>
+              <option>1M – 10M requests</option>
+              <option>&gt; 10M requests</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label class="form-label">What would you like to explore in this demo?<span class="req">*</span></label>
+            <textarea class="form-textarea" name="message"
+              placeholder="For example: AI marketplace for our SaaS tenants, token cost optimization across GPU/TPU/CPU, regional latency targets, etc."></textarea>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label class="form-label">Anything else we should know?</label>
+            <textarea class="form-textarea" name="extra"
+              placeholder="Links to current architecture, constraints, timelines, or internal stakeholders."></textarea>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="btn btn-primary">
+            Submit request
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <div class="form-note">
+            By submitting this form you agree to be contacted by BigSmart about this demo request.
+            We’ll only use your details for this conversation.
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      © 2025 BigSmart Ltd. All rights reserved.
+    </div>
+    <div class="footer-links">
+      <a href="index.html#features">Product</a>
+      <a href="index.html#usecases">Use cases</a>
+      <a href="#top">Book a demo</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
